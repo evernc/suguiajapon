@@ -1,0 +1,1330 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f6f2">
+    <meta name="description" content="Descubre Japón con SuGuiaJapón. Explora nuestros tours, itinerarios y experiencias. Planea tu próximo viaje.">
+    <title>SuGuiaJapón | Viaja, descubre y vive Japón</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* AVISO DE PRIVACIDAD */
+
+        .privacy-consent {
+            margin: 18px 0 12px;
+        }
+
+        .privacy-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        .privacy-check input {
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: #b94a43;
+            cursor: pointer;
+        }
+
+        .privacy-link {
+            border: 0;
+            background: transparent;
+            padding: 0;
+            color: #b94a43;
+            text-decoration: underline;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .privacy-hint {
+            margin: 6px 0 0 27px;
+            font-size: 11px;
+            opacity: .75;
+        }
+
+        .privacy-modal {
+            width: min(600px, calc(100% - 30px));
+            max-height: 85vh;
+            padding: 0;
+            border: 0;
+            border-radius: 18px;
+            background: #f8f6f2;
+            color: #292b27;
+            box-shadow: 0 20px 80px rgba(0,0,0,.3);
+        }
+
+        .privacy-modal::backdrop {
+            background: rgba(15, 20, 18, .72);
+            backdrop-filter: blur(5px);
+        }
+
+        .privacy-modal-content {
+            position: relative;
+            padding: 32px;
+        }
+
+        .privacy-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            border: 0;
+            background: transparent;
+            font-size: 30px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .privacy-modal h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .privacy-updated {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 24px;
+        }
+
+        .privacy-text {
+            max-height: 48vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .privacy-text h3 {
+            font-size: 15px;
+            margin: 22px 0 8px;
+        }
+
+        .privacy-text p,
+        .privacy-text li {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .privacy-text ul {
+            padding-left: 20px;
+        }
+
+        .privacy-accept {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            .privacy-modal-content {
+                padding: 25px 20px;
+            }
+
+            .privacy-modal h2 {
+                font-size: 27px;
+            }
+        }
+
+        /* CAPTCHA VISUAL */
+
+        .captcha-box {
+            margin: 18px 0;
+            padding: 16px;
+            border: 1px solid rgba(120, 120, 120, .25);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .06);
+        }
+
+        .captcha-title {
+            margin: 0 0 6px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .captcha-instructions {
+            margin: 0 0 12px;
+            font-size: 12px;
+            line-height: 1.5;
+            opacity: .8;
+        }
+
+        .captcha-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .captcha-tile {
+            min-height: 62px;
+            aspect-ratio: 1.5 / 1;
+            border: 3px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: transform .18s ease, border-color .18s ease;
+        }
+
+        .captcha-tile:hover {
+            transform: translateY(-2px);
+        }
+
+        .captcha-tile[aria-pressed="true"] {
+            border-color: #292b27;
+            box-shadow: 0 0 0 2px #f8f6f2 inset;
+        }
+
+        .captcha-tile[aria-pressed="true"]::after {
+            content: "✓";
+            position: absolute;
+            top: 5px;
+            right: 7px;
+            width: 23px;
+            height: 23px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #fff;
+            background: #292b27;
+            font-weight: 700;
+        }
+
+        .captcha-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .captcha-feedback {
+            margin: 10px 0 0;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .captcha-refresh {
+            border: 0;
+            background: transparent;
+            color: inherit;
+            text-decoration: underline;
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+        }
+
+        .captcha-verify {
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            padding: 8px 15px;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .captcha-verify:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .captcha-feedback.success {
+            color: #39845d;
+            font-weight: 600;
+        }
+
+        .captcha-feedback.error {
+            color: #b94a43;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .captcha-tile {
+                min-height: 55px;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <div class="announcement">
+        <span class="announcement-dot"></span>
+        Descubre Japón con SuGuiaJapón · Tu próxima aventura comienza aquí
+    </div>
+
+    <header class="site-header" id="top">
+
+        <a class="brand" href="#top" aria-label="SuGuiaJapón, inicio">
+            <span class="brand-mark">結</span>
+            <span>SuGuia<span class="brand-light">Japón</span></span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a href="#experiencias">Nuestros tours</a>
+            <a href="#destinos">Destinos</a>
+            <a href="#por-que">Sobre nosotros</a>
+            <a class="nav-cta" href="#contacto">
+                Planea tu viaje <span>↗</span>
+            </a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- PORTADA PRINCIPAL -->
+
+        <section class="hero">
+
+            <div class="hero-image" role="img" aria-label="Paisaje tradicional de Japón"></div>
+            <div class="hero-shade"></div>
+
+            <div class="hero-content reveal">
+
+                <p class="eyebrow light">
+                    DESCUBRE JAPÓN CON SUGUIAJAPÓN
+                </p>
+
+                <h1>
+                    Japón no se visita.
+                    <br>
+                    <em>Se vive.</em>
+                </h1>
+
+                <p class="hero-copy">
+                    Descubre lugares extraordinarios, conoce nuevas culturas
+                    y vive experiencias inolvidables en uno de los destinos
+                    más fascinantes del mundo.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a class="button button-primary" href="#experiencias">
+                        Descubrir tours <span>↗</span>
+                    </a>
+
+                    <a class="text-link light-link" href="#contacto">
+                        Solicitar información <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-note">
+                <span>01 / 04</span>
+                <span>JAPÓN · ASIA</span>
+            </div>
+
+            <a class="scroll-cue" href="#intro">
+                <span></span>
+                DESLIZA PARA DESCUBRIR
+            </a>
+
+        </section>
+
+        <!-- PRESENTACIÓN -->
+
+        <section class="intro section-pad" id="intro">
+
+            <div class="intro-label reveal">
+                <span class="vertical-line"></span>
+                <span>EL VIAJE DE TU VIDA</span>
+            </div>
+
+            <div class="intro-copy reveal">
+
+                <p class="eyebrow">
+                    BIENVENIDO A SUGUIAJAPÓN
+                </p>
+
+                <h2>
+                    Un país, mil maneras
+                    <br>
+                    de <em>enamorarte.</em>
+                </h2>
+
+                <p>
+                    Desde las luces de Tokio hasta los templos tradicionales
+                    de Kioto, Japón tiene algo especial para cada viajero.
+                    En SuGuiaJapón queremos ayudarte a descubrirlo.
+                </p>
+
+                <a class="underlined-link" href="#destinos">
+                    Explorar destinos <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="intro-photo reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85"
+                    alt="Calle tradicional de Kioto"
+                    loading="lazy"
+                >
+
+                <span class="photo-caption">
+                    KIOTO · TRADICIÓN JAPONESA
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- TOURS -->
+
+        <section class="tours section-pad" id="experiencias">
+
+            <div class="section-heading reveal">
+
+                <div>
+                    <p class="eyebrow">ENCUENTRA TU PRÓXIMA AVENTURA</p>
+
+                    <h2>
+                        Nuestros tours
+                        <br>
+                        <em>por Japón.</em>
+                    </h2>
+                </div>
+
+                <p>
+                    Explora nuestras propuestas de viaje y encuentra
+                    la experiencia ideal para descubrir Japón.
+                </p>
+
+            </div>
+
+            <div class="tour-grid">
+
+                <article class="tour-card reveal">
+
+                    <div class="tour-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="Atardecer de Tokio"
+                            loading="lazy"
+                        >
+
+                        <span class="tour-tag">URBANO Y CULTURAL</span>
+
+                    </div>
+
+                    <div class="tour-info">
+
+                        <div class="tour-meta">
+                            <span>RUTA CLÁSICA</span>
+                            <span>01</span>
+                        </div>
+
+                        <h3>Japón esencial</h3>
+
+                        <p>Tokio · Kioto · Osaka</p>
+
+                        <div class="tour-bottom">
+
+                            <span class="price">Precio bajo cotización</span>
+
+                            <a href="#contacto" class="circle-link" aria-label="Consultar Japón esencial">
+                                ↗
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="tour-card reveal">
+
+                    <div class="tour-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=1000&q=85"
+                            alt="Templo japonés"
+                            loading="lazy"
+                        >
+
+                        <span class="tour-tag">TRADICIÓN Y NATURALEZA</span>
+
+                    </div>
+
+                    <div class="tour-info">
+
+                        <div class="tour-meta">
+                            <span>RUTA CULTURAL</span>
+                            <span>02</span>
+                        </div>
+
+                        <h3>Japón tradicional</h3>
+
+                        <p>Kioto · Nara · Hakone</p>
+
+                        <div class="tour-bottom">
+
+                            <span class="price">Precio bajo cotización</span>
+
+                            <a href="#contacto" class="circle-link" aria-label="Consultar Japón tradicional">
+                                ↗
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="tour-card reveal">
+
+                    <div class="tour-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1000&q=85"
+                            alt="Panorama urbano de Japón"
+                            loading="lazy"
+                        >
+
+                        <span class="tour-tag">CIUDAD Y GASTRONOMÍA</span>
+
+                    </div>
+
+                    <div class="tour-info">
+
+                        <div class="tour-meta">
+                            <span>RUTA CONTEMPORÁNEA</span>
+                            <span>03</span>
+                        </div>
+
+                        <h3>Japón a tu ritmo</h3>
+
+                        <p>Tokio · Osaka · Experiencias locales</p>
+
+                        <div class="tour-bottom">
+
+                            <span class="price">Itinerario personalizado</span>
+
+                            <a href="#contacto" class="circle-link" aria-label="Consultar Japón a tu ritmo">
+                                ↗
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p class="small-note">
+                Consulta disponibilidad, fechas, servicios y precios
+                de cada experiencia con nuestro equipo.
+            </p>
+
+        </section>
+
+        <!-- DESTINOS -->
+
+        <section class="destinations section-pad" id="destinos">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <p class="eyebrow">DESCUBRE CADA RINCÓN</p>
+
+                    <h2>
+                        Japón en cada
+                        <br>
+                        <em>destino.</em>
+                    </h2>
+
+                </div>
+
+                <div class="carousel-controls">
+
+                    <button class="carousel-btn prev" aria-label="Anterior">
+                        ←
+                    </button>
+
+                    <button class="carousel-btn next" aria-label="Siguiente">
+                        →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="destination-carousel reveal" tabindex="0">
+
+                <div class="destination-track">
+
+                    <article class="destination-slide">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="Tokio"
+                            loading="lazy"
+                        >
+
+                        <div>
+                            <span>01 — METRÓPOLI</span>
+                            <h3>Tokio</h3>
+                            <p>Modernidad, tecnología y tradición.</p>
+                        </div>
+
+                    </article>
+
+                    <article class="destination-slide">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85"
+                            alt="Kioto"
+                            loading="lazy"
+                        >
+
+                        <div>
+                            <span>02 — CULTURA</span>
+                            <h3>Kioto</h3>
+                            <p>Templos, jardines y cultura japonesa.</p>
+                        </div>
+
+                    </article>
+
+                    <article class="destination-slide">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1000&q=85"
+                            alt="Osaka"
+                            loading="lazy"
+                        >
+
+                        <div>
+                            <span>03 — GASTRONOMÍA</span>
+                            <h3>Osaka</h3>
+                            <p>Sabores, entretenimiento y aventura.</p>
+                        </div>
+
+                    </article>
+
+                    <article class="destination-slide">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=1000&q=85"
+                            alt="Monte Fuji"
+                            loading="lazy"
+                        >
+
+                        <div>
+                            <span>04 — NATURALEZA</span>
+                            <h3>Monte Fuji</h3>
+                            <p>Uno de los paisajes más emblemáticos.</p>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+            <div class="carousel-progress">
+                <span></span>
+            </div>
+
+        </section>
+
+        <!-- BENEFICIOS -->
+
+        <section class="why section-pad" id="por-que">
+
+            <div class="why-photo reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1200&q=85"
+                    alt="Paisaje urbano japonés"
+                    loading="lazy"
+                >
+
+                <span>DESCUBRE JAPÓN CON NOSOTROS</span>
+
+            </div>
+
+            <div class="why-copy reveal">
+
+                <p class="eyebrow">
+                    CONOCE SUGUIAJAPÓN
+                </p>
+
+                <h2>
+                    Tu viaje empieza
+                    <br>
+                    mucho antes de <em>partir.</em>
+                </h2>
+
+                <p>
+                    Queremos acompañarte desde el primer momento.
+                    Explora nuestras opciones, conoce los detalles
+                    de cada recorrido y encuentra el viaje que buscas.
+                </p>
+
+                <ul class="benefit-list">
+
+                    <li>
+                        <span>01</span>
+                        <div>
+                            <b>Experiencias para descubrir</b>
+                            <small>Conoce diferentes destinos y recorridos.</small>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span>02</span>
+                        <div>
+                            <b>Información de cada tour</b>
+                            <small>Consulta itinerarios, servicios y precios.</small>
+                        </div>
+                    </li>
+
+                    <li>
+                        <span>03</span>
+                        <div>
+                            <b>Atención personalizada</b>
+                            <small>Resuelve tus dudas antes de contratar.</small>
+                        </div>
+                    </li>
+
+                </ul>
+
+                <a class="button button-dark" href="#contacto">
+                    Planea tu viaje <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FRASE -->
+
+        <section class="testimonial section-pad">
+
+            <p class="eyebrow reveal">
+                TU PRÓXIMA AVENTURA TE ESPERA
+            </p>
+
+            <h2 class="reveal">
+                “Hay viajes que terminan.
+                <br>
+                <em>Y experiencias que te acompañan.”</em>
+            </h2>
+
+            <span class="testimonial-mark">結</span>
+
+        </section>
+
+        <!-- CONTACTO -->
+
+        <section class="contact section-pad" id="contacto">
+
+            <div class="contact-heading reveal">
+
+                <p class="eyebrow light">
+                    COMIENZA A PLANEAR
+                </p>
+
+                <h2>
+                    Tu historia en Japón
+                    <br>
+                    comienza <em>aquí.</em>
+                </h2>
+
+                <p>
+                    ¿Te interesa alguno de nuestros tours?
+                    Déjanos tus datos y cuéntanos qué experiencia
+                    estás buscando. En SuGuiaJapón queremos ayudarte.
+                </p>
+
+            </div>
+
+            <form class="contact-form reveal" id="lead-form">
+
+                <div class="form-row">
+
+                    <label>
+                        Nombre
+
+                        <input
+                            name="name"
+                            autocomplete="name"
+                            placeholder="Tu nombre"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Correo electrónico
+
+                        <input
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            placeholder="tu@correo.com"
+                            required
+                        >
+                    </label>
+
+                </div>
+
+                <div class="form-row">
+
+                    <label>
+                        País
+
+                        <input
+                            name="country"
+                            autocomplete="country-name"
+                            placeholder="¿Desde dónde nos contactas?"
+                        >
+                    </label>
+
+                    <label>
+                        ¿Cuándo te gustaría viajar?
+
+                        <select name="travel_date">
+
+                            <option value="">Selecciona una opción</option>
+                            <option>En los próximos 3 meses</option>
+                            <option>En 3 a 6 meses</option>
+                            <option>En 6 a 12 meses</option>
+                            <option>Estoy explorando opciones</option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+                <label>
+                    ¿Qué tour te interesa?
+
+                    <select name="tour">
+
+                        <option value="">Selecciona un tour</option>
+                        <option>Japón esencial</option>
+                        <option>Japón tradicional</option>
+                        <option>Japón a tu ritmo</option>
+                        <option>Quiero una propuesta personalizada</option>
+
+                    </select>
+
+                </label>
+
+                <label>
+                    Cuéntanos qué tienes en mente
+
+                    <textarea
+                        name="message"
+                        rows="3"
+                        placeholder="Número de viajeros, destinos, dudas..."
+                    ></textarea>
+
+                </label>
+
+                <!-- ACEPTACIÓN DEL AVISO -->
+
+                <div class="privacy-consent">
+
+                    <div class="privacy-check">
+
+                        <input
+                            type="checkbox"
+                            name="privacy_consent"
+                            id="privacy-consent"
+                            required
+                        >
+
+                        <div>
+                            <span>
+                                He leído y acepto el
+                                <button
+                                    type="button"
+                                    class="privacy-link"
+                                    id="open-privacy"
+                                >
+                                    aviso de privacidad
+                                </button>
+                                de SuGuiaJapón.
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <p class="privacy-hint">
+                        Es necesario aceptar el aviso para enviar tu solicitud.
+                    </p>
+
+                </div>
+
+                <!-- CAPTCHA VISUAL -->
+
+                <div class="captcha-box" id="captcha-box">
+
+                    <p class="captcha-title">
+                        Verificación de seguridad
+                    </p>
+
+                    <p class="captcha-instructions" id="captcha-instructions">
+                        Selecciona los 3 cuadros del mismo color.
+                    </p>
+
+                    <div
+                        class="captcha-grid"
+                        id="captcha-grid"
+                        aria-label="Selecciona los tres cuadros del mismo color"
+                    ></div>
+
+                    <div class="captcha-actions">
+
+                        <button
+                            type="button"
+                            class="captcha-refresh"
+                            id="captcha-refresh"
+                        >
+                            Generar otro reto
+                        </button>
+
+                        <button
+                            type="button"
+                            class="captcha-verify"
+                            id="captcha-verify"
+                            disabled
+                        >
+                            Verificar
+                        </button>
+
+                    </div>
+
+                    <p
+                        class="captcha-feedback"
+                        id="captcha-feedback"
+                        role="status"
+                        aria-live="polite"
+                    >
+                        Selecciona exactamente tres cuadros.
+                    </p>
+
+                </div>
+
+                <button class="button button-primary submit-button" type="submit">
+                    Solicitar información <span>↗</span>
+                </button>
+
+                <p class="form-status" id="form-status" role="status" aria-live="polite">
+                    Tus datos serán utilizados para atender tu solicitud de información.
+                </p>
+
+            </form>
+
+        </section>
+
+        <!-- VENTANA DEL AVISO DE PRIVACIDAD -->
+
+        <dialog class="privacy-modal" id="privacy-modal" aria-labelledby="privacy-title">
+
+            <div class="privacy-modal-content">
+
+                <button
+                    type="button"
+                    class="privacy-close"
+                    id="close-privacy"
+                    aria-label="Cerrar aviso de privacidad"
+                >
+                    &times;
+                </button>
+
+                <p class="eyebrow">SUGUIAJAPÓN</p>
+
+                <h2 id="privacy-title">
+                    Aviso de <em>privacidad</em>
+                </h2>
+
+                <p class="privacy-updated">
+                    Versión preliminar para solicitudes de información y cotización.
+                </p>
+
+                <div class="privacy-text">
+
+                    <h3>1. Responsable del tratamiento</h3>
+
+                    <p>
+                        SuGuiaJapón es el nombre comercial mostrado en este sitio.
+                        Los datos personales podrán ser solicitados mediante el correo electronico mostrado en la página oficial de "SuGuiaJapón".
+                    </p>
+
+                    <h3>2. Datos personales que recopilamos</h3>
+
+                    <p>Al enviar el formulario podemos recopilar:</p>
+
+                    <ul>
+                        <li>Nombre.</li>
+                        <li>Correo electrónico.</li>
+                        <li>País de procedencia.</li>
+                        <li>Fecha aproximada del viaje.</li>
+                        <li>Tour de interés.</li>
+                        <li>El mensaje y la información adicional que decidas proporcionar.</li>
+                    </ul>
+
+                    <h3>3. Finalidades del tratamiento</h3>
+
+                    <p>
+                        Utilizamos estos datos para responder consultas, preparar
+                        y enviar cotizaciones, proporcionar información sobre tours,
+                        fechas, servicios y disponibilidad, y dar seguimiento a la
+                        solicitud que hayas realizado.
+                    </p>
+
+                    <h3>4. Almacenamiento y proveedores tecnológicos</h3>
+
+                    <p>
+                        Las solicitudes se almacenan en una base de datos gestionada
+                        mediante Supabase. Para enviar notificaciones por correo
+                        electrónico se utiliza Resend. Estos proveedores procesan
+                        información necesaria para operar el servicio, de acuerdo
+                        con sus propias condiciones y políticas de privacidad.
+                    </p>
+
+                    <h3>5. Transferencias de datos</h3>
+
+                    <p>
+                        No se pretende vender tus datos personales. Cualquier
+                        transferencia distinta a la necesaria para prestar los
+                        servicios descritos deberá informarse y realizarse conforme
+                        a la legislación aplicable.
+                    </p>
+
+                    <h3>6. Derechos ARCO y revocación del consentimiento</h3>
+
+                    <p>
+                        Puedes solicitar el acceso, rectificación, cancelación u
+                        oposición al tratamiento de tus datos personales, así como
+                        revocar tu consentimiento, a través del medio de contacto
+                        que el responsable deberá identificar en la versión
+                        definitiva de este aviso. También deberán indicarse el
+                        procedimiento y los plazos aplicables.
+                    </p>
+
+                    <h3>7. Cambios al aviso</h3>
+
+                    <p>
+                        Cualquier modificación a este aviso se publicará en esta
+                        misma página. Te recomendamos revisar su versión vigente
+                        antes de enviar información personal.
+                    </p>
+
+                    <h3>8. Carácter de esta versión</h3>
+
+                    <p>
+                        Este texto deberá ser leído y aceptado, al dar click, acepta el uso de sus datos personales para lo antes mencionado.
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="button button-dark privacy-accept"
+                    id="accept-privacy"
+                >
+                    Entendido
+                </button>
+
+            </div>
+
+        </dialog>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="site-footer">
+
+        <a class="brand footer-brand" href="#top">
+            <span class="brand-mark">結</span>
+            <span>SuGuia<span class="brand-light">Japón</span></span>
+        </a>
+
+        <span>
+            © <span id="year"></span> SuGuiaJapón.
+            Todos los derechos reservados.
+        </span>
+
+        <a href="#top" class="back-top">
+            VOLVER ARRIBA ↑
+        </a>
+
+    </footer>
+
+    <!-- FUNCIONES DEL AVISO DE PRIVACIDAD -->
+
+    <script>
+        (() => {
+
+            const modal = document.getElementById('privacy-modal');
+            const openButton = document.getElementById('open-privacy');
+            const closeButton = document.getElementById('close-privacy');
+            const acceptButton = document.getElementById('accept-privacy');
+
+            openButton?.addEventListener('click', () => {
+                modal?.showModal();
+            });
+
+            closeButton?.addEventListener('click', () => {
+                modal?.close();
+            });
+
+            acceptButton?.addEventListener('click', () => {
+                modal?.close();
+            });
+
+            modal?.addEventListener('click', event => {
+                if (event.target === modal) {
+                    modal.close();
+                }
+            });
+
+        })();
+    </script>
+
+    <!-- CAPTCHA VISUAL -->
+
+    <script>
+        (() => {
+
+            const form = document.getElementById('lead-form');
+            const grid = document.getElementById('captcha-grid');
+            const instructions = document.getElementById('captcha-instructions');
+            const feedback = document.getElementById('captcha-feedback');
+            const verifyButton = document.getElementById('captcha-verify');
+            const refreshButton = document.getElementById('captcha-refresh');
+
+            if (!form || !grid || !instructions || !feedback || !verifyButton || !refreshButton) {
+                return;
+            }
+
+            const palette = [
+                { name: 'rojo', value: '#c85b50' },
+                { name: 'azul', value: '#477caa' },
+                { name: 'verde', value: '#648b70' },
+                { name: 'amarillo', value: '#d5ad45' },
+                { name: 'morado', value: '#8669a8' },
+                { name: 'naranja', value: '#d78345' }
+            ];
+
+            let targetColor = null;
+            let selectedIndexes = new Set();
+            let challengePassed = false;
+
+            function shuffle(items) {
+                const result = [...items];
+
+                for (let i = result.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [result[i], result[j]] = [result[j], result[i]];
+                }
+
+                return result;
+            }
+
+            function setFeedback(message, type = '') {
+                feedback.textContent = message;
+                feedback.className = `captcha-feedback ${type}`.trim();
+            }
+
+            function updateVerifyButton() {
+                verifyButton.disabled =
+                    selectedIndexes.size !== 3 || challengePassed;
+            }
+
+            function generateChallenge() {
+
+                selectedIndexes.clear();
+                challengePassed = false;
+
+                const chosenColors = shuffle(palette);
+                targetColor = chosenColors[0];
+
+                const tiles = [
+                    targetColor,
+                    targetColor,
+                    targetColor,
+                    chosenColors[1],
+                    chosenColors[2],
+                    chosenColors[3]
+                ];
+
+                const shuffledTiles = shuffle(tiles);
+
+                instructions.textContent =
+                    `Selecciona los 3 cuadros de color ${targetColor.name}.`;
+
+                grid.replaceChildren();
+
+                shuffledTiles.forEach((color, index) => {
+
+                    const tile = document.createElement('button');
+
+                    tile.type = 'button';
+                    tile.className = 'captcha-tile';
+                    tile.style.backgroundColor = color.value;
+                    tile.dataset.color = color.name;
+                    tile.setAttribute('aria-label', `Cuadro ${index + 1}`);
+                    tile.setAttribute('aria-pressed', 'false');
+
+                    tile.addEventListener('click', () => {
+
+                        if (challengePassed) return;
+
+                        if (selectedIndexes.has(index)) {
+
+                            selectedIndexes.delete(index);
+                            tile.setAttribute('aria-pressed', 'false');
+
+                        } else {
+
+                            if (selectedIndexes.size >= 3) return;
+
+                            selectedIndexes.add(index);
+                            tile.setAttribute('aria-pressed', 'true');
+
+                        }
+
+                        updateVerifyButton();
+
+                        setFeedback(
+                            `${selectedIndexes.size} de 3 cuadros seleccionados.`
+                        );
+
+                    });
+
+                    grid.appendChild(tile);
+
+                });
+
+                updateVerifyButton();
+
+                setFeedback(
+                    'Selecciona exactamente los tres cuadros indicados.'
+                );
+
+            }
+
+            verifyButton.addEventListener('click', () => {
+
+                if (selectedIndexes.size !== 3) {
+
+                    setFeedback(
+                        'Debes seleccionar exactamente tres cuadros.',
+                        'error'
+                    );
+
+                    return;
+                }
+
+                const tiles = [...grid.children];
+
+                const correctCount = [...selectedIndexes].filter(index => {
+                    return tiles[index].dataset.color === targetColor.name;
+                }).length;
+
+                if (correctCount === 3) {
+
+                    challengePassed = true;
+
+                    setFeedback(
+                        'Verificación completada. Ya puedes enviar tu solicitud.',
+                        'success'
+                    );
+
+                    grid.querySelectorAll('button').forEach(tile => {
+                        tile.disabled = true;
+                        tile.style.cursor = 'default';
+                    });
+
+                    updateVerifyButton();
+
+                } else {
+
+                    setFeedback(
+                        'No es correcto. Inténtalo con un nuevo reto.',
+                        'error'
+                    );
+
+                    generateChallenge();
+
+                }
+
+            });
+
+            refreshButton.addEventListener(
+                'click',
+                generateChallenge
+            );
+
+            // Impide el envío del formulario si no se resolvió el CAPTCHA.
+
+            form.addEventListener('submit', event => {
+
+                if (!challengePassed) {
+
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+
+                    setFeedback(
+                        'Completa la verificación antes de enviar tu solicitud.',
+                        'error'
+                    );
+
+                    document.getElementById('captcha-box')?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+
+                }
+
+            }, true);
+
+            // Generar otro reto después de reiniciar el formulario.
+
+            form.addEventListener('reset', () => {
+                window.setTimeout(generateChallenge, 0);
+            });
+
+            generateChallenge();
+
+        })();
+    </script>
+
+    <!-- CONFIGURACIÓN Y FUNCIONES PRINCIPALES -->
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
